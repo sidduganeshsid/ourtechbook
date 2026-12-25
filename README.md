@@ -30,8 +30,9 @@ A personal, GitHub-connected technical knowledge repository.
 ## **3. Ecosystem architecture**
 
 # **OurTechBook**
+![alt text](image.png)
 
-Shared technology knowledge
+<!-- Shared technology knowledge
 
 **MyTechBook**
 
@@ -45,7 +46,7 @@ Developer BPersonal repository
 
 Developer CPersonal repository
 
-Learn from the community. Build personal knowledge. Contribute discoveries back.
+Learn from the community. Build personal knowledge. Contribute discoveries back. -->
 
 ## **4. Repository structure**
 

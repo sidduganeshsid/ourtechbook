@@ -1,0 +1,129 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Todo App</title>
+
+    <style>
+        body {
+            font-family: Arial;
+            max-width: 500px;
+            margin: 40px auto;
+        }
+
+        input, button {
+            padding: 8px;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        li {
+            margin: 12px 0;
+        }
+
+        h1 {
+            text-align: center;
+        }
+
+        .completed {
+            text-decoration: line-through;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>My Todo List</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button onclick="addTask()">Add Task</button>
+
+    <h2>Tasks</h2>
+
+    <ul id="taskList"></ul>
+
+    <script>
+
+        let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
+        function saveTasks() {
+            localStorage.setItem("tasks", JSON.stringify(tasks));
+        }
+
+        function displayTasks() {
+
+            let taskList = document.getElementById("taskList");
+            taskList.innerHTML = "";
+
+            tasks.forEach((task, index) => {
+
+                let li = document.createElement("li");
+
+                let span = document.createElement("span");
+                span.textContent = task.name;
+
+                if (task.completed) {
+                    span.classList.add("completed");
+                }
+
+                // Complete button
+                let completeBtn = document.createElement("button");
+                completeBtn.textContent = task.completed ? "Not Complete" : "Complete";
+
+                completeBtn.onclick = function () {
+                    tasks[index].completed = !tasks[index].completed;
+                    saveTasks();
+                    displayTasks();
+                };
+
+                // Delete button
+                let deleteBtn = document.createElement("button");
+                deleteBtn.textContent = "Delete";
+
+                deleteBtn.onclick = function () {
+                    tasks.splice(index, 1);
+                    saveTasks();
+                    displayTasks();
+                };
+
+                li.appendChild(span);
+                li.appendChild(completeBtn);
+                li.appendChild(deleteBtn);
+
+                taskList.appendChild(li);
+
+            });
+
+        }
+
+        function addTask() {
+
+            let input = document.getElementById("taskInput");
+            let name = input.value.trim();
+
+            if (name === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            tasks.push({
+                name: name,
+                completed: false
+            });
+
+            saveTasks();
+            displayTasks();
+
+            input.value = "";
+
+        }
+
+        // Load saved tasks when page opens
+        displayTasks();
+
+    </script>
+
+</body>
+</html>

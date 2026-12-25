@@ -1,0 +1,65 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Todo App</title>
+</head>
+<body>
+
+    <h1>My Todo App</h1>
+
+    <input type="text" id="taskInput" placeholder="Enter your task">
+    <button onclick="addTask()">Add Task</button>
+
+    <h2>Task List</h2>
+
+    <ul id="taskList"></ul>
+
+    <script>
+        function addTask() {
+            let input = document.getElementById("taskInput");
+            let task = input.value;
+
+            if (task === "") {
+                alert("Please enter a task");
+                return;
+            }
+
+            let li = document.createElement("li");
+
+            let taskText = document.createElement("span");
+            taskText.textContent = task;
+
+            // Complete / Not Complete button
+            let completeBtn = document.createElement("button");
+            completeBtn.textContent = "Not Complete";
+
+            completeBtn.onclick = function () {
+                if (completeBtn.textContent === "Not Complete") {
+                    completeBtn.textContent = "Complete";
+                } else {
+                    completeBtn.textContent = "Not Complete";
+                }
+            };
+
+            // Delete button
+            let deleteBtn = document.createElement("button");
+            deleteBtn.textContent = "Delete";
+
+            deleteBtn.onclick = function () {
+                li.remove();
+            };
+
+            li.appendChild(taskText);
+            li.appendChild(completeBtn);
+            li.appendChild(deleteBtn);
+
+            document.getElementById("taskList").appendChild(li);
+
+            input.value = "";
+        }
+    </script>
+
+</body>
+</html>
+
